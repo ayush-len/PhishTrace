@@ -1,0 +1,12 @@
+# Runs the gateway + both dashboards in memory mode (no emulator needed).
+# For Firestore/Pub/Sub, start Floci on the host and set STORE_BACKEND=firestore, EMULATOR_HOST=host.docker.internal:4588.
+services:
+  phishtrace:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      APP_ENV: development          # demo mode: lab enabled, seeded accounts
+      STORE_BACKEND: memory
+      ENABLE_LAB: "1"
+      SEED_LEAD_PASSWORD: ${SEED_LEAD_PASSWORD:-}
+      SEED_ANALYST_PASSWORD: ${SEED_ANALYST_PASSWORD:-}

@@ -1,0 +1,12 @@
+{
+  "name": "@phishtrace/shared",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "peerDependencies": { "react": "^18.3.1" }
+}
